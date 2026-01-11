@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shop | Glowaura</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="./assets/css/shop.css">
+</head>
+
+<body>
+
+    <!-- Page Loader -->
+    <div id="preloader">
+        <div class="loader-circle"></div>
+    </div>
+
+    <!-- Shop Header -->
+    <header class="shop-header">
+        <h1>Glowaura Shop</h1>
+        <p>Luxury Beauty for Men & Women ✨</p>
+    </header>
+
+    <!-- Shop Section -->
+    <section class="shop-container">
+
+        <!-- Product Card -->
+        <div class="product-card" data-id="101" data-name="Rose Glow Serum" data-price="799">
+            <img src="images/serum.jpg" alt="Serum">
+            <h3>Rose Glow Serum</h3>
+            <p class="category">Women</p>
+            <p class="price">₹799</p>
+            <button class="add-cart-btn">Add to Cart</button>
+        </div>
+
+        <div class="product-card" data-id="102" data-name="Charcoal Face Wash" data-price="499">
+            <img src="images/facewash.jpg" loading="lazy" alt="Face Wash">
+            <h3>Charcoal Face Wash</h3>
+            <p class="category">Men</p>
+            <p class="price">₹499</p>
+            <button class="add-cart-btn">Add to Cart</button>
+        </div>
+
+        <div class="product-card" data-id="103" data-name="Vitamin C Cream" data-price="899">
+            <img src="images/cream.jpg" loading="lazy" alt="Cream">
+            <h3>Vitamin C Cream</h3>
+            <p class="category">Unisex</p>
+            <p class="price">₹899</p>
+            <button class="add-cart-btn">Add to Cart</button>
+        </div>
+
+
+        <!-- Product 5 -->
+        <div class="product-card" data-id="5" data-name="Vitamin C Face Wash" data-price="349">
+            <img src="https://via.placeholder.com/300x300" alt="Face Wash">
+            <h3>Vitamin C Face Wash</h3>
+            <p class="category">Unisex</p>
+            <span class="price">₹349</span>
+            <button class="add-cart-btn">Add to Cart</button>
+        </div>
+
+        <!-- Product 6 -->
+        <div class="product-card" data-id="6" data-name="Rose Glow Toner" data-price="399">
+            <img src="https://via.placeholder.com/300x300" loading="lazy" alt="Toner">
+            <h3>Rose Glow Toner</h3>
+            <p class="category">Women</p>
+            <span class="price">₹399</span>
+            <button class="add-cart-btn">Add to Cart</button>
+        </div>
+
+        <!-- Product 7 -->
+        <div class="product-card" data-id="7" data-name="Charcoal Face Mask" data-price="499">
+            <img src="https://via.placeholder.com/300x300" alt="Face Mask">
+            <h3>Charcoal Face Mask</h3>
+            <p class="category">Men</p>
+            <span class="price">₹499</span>
+            <button class="add-cart-btn">Add to Cart</button>
+        </div>
+
+        <!-- Product 8 -->
+        <div class="product-card" data-id="8" data-name="Luxury Body Lotion" data-price="599">
+            <img src="https://via.placeholder.com/300x300" loading="lazy" alt="Body Lotion">
+            <h3>Luxury Body Lotion</h3>
+            <p class="category">Women</p>
+            <span class="price">₹599</span>
+            <button class="add-cart-btn">Add to Cart</button>
+        </div>
+
+        <!-- Product 9 -->
+        <div class="product-card" data-id="9" data-name="Hair Growth Serum" data-price="799">
+            <img src="https://via.placeholder.com/300x300" alt="Hair Serum">
+            <h3>Hair Growth Serum</h3>
+            <p class="category">Unisex</p>
+            <span class="price">₹799</span>
+            <button class="add-cart-btn">Add to Cart</button>
+        </div>
+
+        <!-- Product 10 -->
+        <div class="product-card" data-id="10" data-name="Men After Shave Balm" data-price="449">
+            <img src="https://via.placeholder.com/300x300" alt="After Shave">
+            <h3>After Shave Balm</h3>
+            <p class="category">Men</p>
+            <span class="price">₹449</span>
+            <button class="add-cart-btn">Add to Cart</button>
+        </div>
+
+        <!-- Product 11 -->
+        <div class="product-card" data-id="11" data-name="Night Repair Cream" data-price="999">
+            <img src="https://via.placeholder.com/300x300" loading="lazy" alt="Night Cream">
+            <h3>Night Repair Cream</h3>
+            <p class="category">Women</p>
+            <span class="price">₹999</span>
+            <button class="add-cart-btn">Add to Cart</button>
+        </div>
+
+        <!-- Product 12 -->
+        <div class="product-card" data-id="12" data-name="Sunscreen SPF 50+" data-price="549">
+            <img src="https://via.placeholder.com/300x300" alt="Sunscreen">
+            <h3>Sunscreen SPF 50+</h3>
+            <p class="category">Unisex</p>
+            <span class="price">₹549</span>
+            <button class="add-cart-btn">Add to Cart</button>
+        </div>
+
+
+    </section>
+
+    <script>
+        // Remove loader
+        window.addEventListener("load", () => {
+            document.getElementById("preloader").style.display = "none";
+        });
+
+        // Add to Cart Logic (Backend Ready)
+        document.querySelectorAll(".add-cart-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                const product = btn.closest(".product-card");
+
+                const data = {
+                    id: product.dataset.id,
+                    name: product.dataset.name,
+                    price: product.dataset.price
+                };
+
+                console.log("Added to cart:", data);
+
+                // Future backend integration
+                // fetch('/add-to-cart', {
+                //   method: 'POST',
+                //   headers: { 'Content-Type': 'application/json' },
+                //   body: JSON.stringify(data)
+                // });
+
+                btn.innerText = "Added ✔";
+                btn.disabled = true;
+            });
+        });
+
+    </script>
+</body>
+
+</html>
